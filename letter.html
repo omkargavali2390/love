@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omkar Ka Khat 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#b76e79;--rose-light:#e8a0aa;--pdark:#0d0618;--pmid:#1e0a38;--gold:#d4af37;--gold-l:#f0d878;--txt:#f5dde5;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--pdark);color:var(--txt);font-family:'Cormorant Garamond',serif;overflow-x:hidden;animation:pageIn .8s ease-out;}
+@keyframes pageIn{from{opacity:0;}to{opacity:1;}}
+
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.s{position:absolute;background:#fff;border-radius:50%;animation:tw var(--d) var(--del) infinite ease-in-out;}
+@keyframes tw{0%,100%{opacity:.08;}50%{opacity:.9;}}
+
+/* ENVELOPE REVEAL */
+#envelope-scene{position:fixed;inset:0;z-index:100;
+  background:linear-gradient(135deg,var(--pdark),var(--pmid));
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;
+  animation:envOut 1s 4s forwards;}
+@keyframes envOut{to{opacity:0;pointer-events:none;display:none;}}
+
+.envelope{width:160px;height:110px;position:relative;cursor:pointer;animation:envFloat 2s ease-in-out infinite;}
+@keyframes envFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+.env-body{width:100%;height:100%;background:linear-gradient(135deg,rgba(45,27,78,.9),rgba(30,10,56,.95));
+  border:2px solid rgba(183,110,121,.5);border-radius:8px;position:relative;overflow:hidden;}
+.env-flap{position:absolute;top:0;left:0;right:0;height:55px;
+  background:linear-gradient(135deg,rgba(183,110,121,.6),rgba(45,27,78,.8));
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  animation:flapOpen 1s 1.5s forwards;transform-origin:top;}
+@keyframes flapOpen{to{transform:rotateX(180deg);}}
+.env-seal{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,var(--rose),var(--gold));
+  display:flex;align-items:center;justify-content:center;font-size:1rem;}
+.env-label{font-family:'Dancing Script',cursive;font-size:1.4rem;color:var(--gold-l);animation:up .8s .5s both;}
+.env-sub{font-size:.9rem;color:var(--rose-light);letter-spacing:3px;animation:up .8s .9s both;}
+
+/* LETTER */
+.letter-wrap{position:relative;z-index:10;max-width:760px;margin:0 auto;padding:60px 24px 100px;}
+
+.letter-card{background:linear-gradient(160deg,rgba(25,8,45,.97),rgba(20,5,35,.98));
+  border:1px solid rgba(212,175,55,.25);border-radius:24px;padding:48px 48px;
+  position:relative;overflow:hidden;box-shadow:0 0 80px rgba(183,110,121,.15);}
+.letter-card::before{content:'';position:absolute;top:-40%;left:-20%;width:60%;height:100%;
+  background:radial-gradient(ellipse,rgba(183,110,121,.08) 0,transparent 70%);pointer-events:none;}
+.letter-card::after{content:'';position:absolute;bottom:-30%;right:-10%;width:50%;height:80%;
+  background:radial-gradient(ellipse,rgba(212,175,55,.06) 0,transparent 70%);pointer-events:none;}
+
+.letter-header{text-align:center;margin-bottom:36px;padding-bottom:24px;
+  border-bottom:1px solid rgba(212,175,55,.15);}
+.letter-title{font-family:'Dancing Script',cursive;font-size:clamp(2rem,6vw,3.5rem);
+  background:linear-gradient(135deg,var(--gold-l),var(--rose-light));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:up .8s 4.5s both;}
+.letter-date{margin-top:8px;font-size:.85rem;letter-spacing:4px;color:var(--gold-l);opacity:.7;}
+
+.letter-body{position:relative;z-index:1;}
+.letter-para{font-size:1.1rem;line-height:2;color:rgba(245,221,229,.85);margin-bottom:20px;
+  opacity:0;animation:fadeIn 1s forwards;}
+.letter-para:nth-child(1){animation-delay:5s;}
+.letter-para:nth-child(2){animation-delay:5.8s;}
+.letter-para:nth-child(3){animation-delay:6.6s;}
+.letter-para:nth-child(4){animation-delay:7.4s;}
+.letter-para:nth-child(5){animation-delay:8.2s;}
+.letter-para:nth-child(6){animation-delay:9s;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+.highlight{color:var(--rose-light);font-style:italic;}
+.gold-text{color:var(--gold-l);}
+
+.letter-footer{margin-top:32px;padding-top:24px;border-top:1px solid rgba(183,110,121,.15);
+  text-align:right;opacity:0;animation:fadeIn 1s 9.8s both;}
+.sign-name{font-family:'Dancing Script',cursive;font-size:2rem;color:var(--rose-light);}
+.sign-sub{font-size:.9rem;color:var(--gold-l);letter-spacing:3px;margin-top:4px;}
+
+/* FINAL BIRTHDAY BLAST */
+.birthday-blast{text-align:center;margin-top:40px;padding:32px;
+  background:linear-gradient(135deg,rgba(183,110,121,.1),rgba(212,175,55,.1));
+  border:1px solid rgba(212,175,55,.3);border-radius:20px;
+  opacity:0;animation:fadeIn 1s 10.5s both;}
+.blast-title{font-family:'Dancing Script',cursive;font-size:2.5rem;
+  background:linear-gradient(135deg,var(--gold),var(--rose-light),var(--gold-l));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:shimmer 3s linear infinite 10.5s;background-size:200%;}
+@keyframes shimmer{0%{background-position:0%;}100%{background-position:200%;}}
+.blast-emoji{font-size:3rem;display:block;margin:8px 0;animation:rotate 3s linear infinite 10.5s;}
+@keyframes rotate{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.blast-sub{font-size:1rem;color:var(--rose-light);margin-top:8px;line-height:1.7;}
+
+.petal{position:fixed;z-index:1;border-radius:50% 0 50% 0;animation:fall linear infinite;pointer-events:none;}
+@keyframes fall{0%{transform:translateY(-30px) rotate(0deg);opacity:.8;}
+  100%{transform:translateY(110vh) rotate(720deg);opacity:0;}}
+
+@keyframes up{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+@media(max-width:600px){.letter-card{padding:28px 20px;}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+
+<!-- ENVELOPE ANIMATION -->
+<div id="envelope-scene">
+  <div class="envelope">
+    <div class="env-body">
+      <div class="env-flap"></div>
+      <div class="env-seal">💌</div>
+    </div>
+  </div>
+  <div class="env-label">Bhumika ke liye ✉️</div>
+  <div class="env-sub">Omkar ki taraf se... with love</div>
+</div>
+
+<!-- PETALS -->
+<div id="petals"></div>
+
+<!-- LETTER -->
+<div class="letter-wrap">
+  <div class="letter-card">
+    <div class="letter-header">
+      <div class="letter-title">💌 Meri Jaan Bhumika,</div>
+      <div class="letter-date">28 APRIL ✦ TUMHARA KHAAS DIN</div>
+    </div>
+
+    <div class="letter-body">
+      <p class="letter-para">
+        Yeh khat likhte waqt mera dil bhar aaya hai — kyunki kuch baatein bolne ke liye shabd chhote pad jaate hain. Par aaj tumhara birthday hai, aur jo dil mein hai woh tumhe sunna chahiye.
+      </p>
+
+      <p class="letter-para">
+        <span class="highlight">18 September 2024</span> — us din se meri zindagi ka rang badal gaya. Tumse mila, baat ki, aur kuch aisa hua jo samajh nahi aaya — bas mehsoos hua ke yeh insaan khaas hai. Bahut khaas. Aur tum aaj bhi utni hi khaas ho, <span class="gold-text">Bhumika</span>.
+      </p>
+
+      <p class="letter-para">
+        Tumhari aankhon mein jo sapne hain, main chahta hoon woh sabhi poore hon. Tumhara pyaar, tumhari hasi, tumhare naraaz hone ka andaaz, tumhara care karna — har cheez mujhe tumhare aur kareeb kheechti hai. Tum sirf meri girlfriend nahi ho — <span class="highlight">tum meri sabse pyaari dost ho</span>.
+      </p>
+
+      <p class="letter-para">
+        Tumhare Papa <span class="gold-text">Santosh ji</span>, Mummy <span class="gold-text">Laxmi ji</span>, aur Didi <span class="gold-text">Sandhya</span> — ye sab log tumhari duniya hain, aur main chahta hoon ke tumhari duniya hamesha muskurati rahe. Unka pyaar aur mera pyaar — dono tum par hamesha barse.
+      </p>
+
+      <p class="letter-para">
+        <span class="highlight">Happy Birthday, meri Bhumika.</span> Ye din tumhara hai — duniya ki sab khushiyan, sab sapne, sab lamhe sirf tumhare liye hain aaj. Main dua karta hoon ke tumhari har birthday pe tum aur zyada khush raho, aur hamesha yehi muskurahat rahe tumhare chehre par.
+      </p>
+
+      <p class="letter-para">
+        Aaj ke din aur hamesha — <span class="gold-text">main tumhara hoon</span>. Zindagi bhar.
+      </p>
+    </div>
+
+    <div class="letter-footer">
+      <div class="sign-name">— Omkar 🌹</div>
+      <div class="sign-sub">Tumhara, hamesha ke liye</div>
+    </div>
+
+    <div class="birthday-blast">
+      <div class="blast-title">🎂 HAPPY BIRTHDAY BHUMIKA! 🎂</div>
+      <span class="blast-emoji">🌹</span>
+      <div class="blast-sub">
+        Ye pal, ye din, ye surprise — sab sirf tumhare liye tha.<br>
+        <strong style="color:var(--gold-l)">Omkar loves you always 💕</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const sf=document.getElementById('stars');
+for(let i=0;i<200;i++){
+  const s=document.createElement('div');s.className='s';
+  const sz=Math.random()*2.5+.5;
+  s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${(Math.random()*4+2).toFixed(1)}s;--del:-${(Math.random()*5).toFixed(1)}s;`;
+  sf.appendChild(s);
+}
+
+// PETALS
+const pc=document.getElementById('petals');
+for(let i=0;i<30;i++){
+  const p=document.createElement('div');p.className='petal';
+  const sz=Math.random()*12+6;
+  p.style.cssText=`width:${sz}px;height:${sz*1.4}px;left:${Math.random()*100}%;top:-20px;
+    background:radial-gradient(ellipse,rgba(232,160,170,.8),rgba(183,110,121,.4));
+    animation-duration:${(Math.random()*8+8).toFixed(1)}s;animation-delay:-${(Math.random()*12).toFixed(1)}s;`;
+  pc.appendChild(p);
+}
+
+// CONFETTI BURST at 10.5s
+setTimeout(()=>{
+  const colors=['#b76e79','#d4af37','#e8a0aa','#f0d878','#fff8f0'];
+  for(let i=0;i<100;i++){
+    const c=document.createElement('div');
+    c.style.cssText=`position:fixed;top:-10px;left:${Math.random()*100}%;
+      width:${Math.random()*10+4}px;height:${Math.random()*10+4}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      border-radius:${Math.random()>.5?'50%':'2px'};z-index:200;
+      animation:confFall ${(Math.random()*3+2).toFixed(1)}s ${(Math.random()*.5).toFixed(2)}s linear forwards;`;
+    document.body.appendChild(c);setTimeout(()=>c.remove(),6000);
+  }
+},10500);
+
+const style=document.createElement('style');
+style.textContent=`@keyframes confFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(110vh) rotate(720deg);opacity:0;}}`;
+document.head.appendChild(style);
+
+try{const t=JSON.parse(localStorage.getItem('bday_theme')||'{}');const r=document.documentElement.style;
+  if(t.rose)r.setProperty('--rose',t.rose);if(t.gold)r.setProperty('--gold',t.gold);if(t.bg)r.setProperty('--pdark',t.bg);}catch(e){}
+</script>
+</body>
+</html>

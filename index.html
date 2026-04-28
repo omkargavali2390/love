@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Bhumika 🌹</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#b76e79;--rose-light:#e8a0aa;--pdark:#0d0618;--pmid:#1e0a38;--gold:#d4af37;--gold-l:#f0d878;--txt:#f5dde5;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--pdark);font-family:'Cormorant Garamond',serif;}
+
+#stars{position:fixed;inset:0;z-index:0;}
+.s{position:absolute;background:#fff;border-radius:50%;animation:tw var(--d) var(--del) infinite ease-in-out;}
+@keyframes tw{0%,100%{opacity:.1;transform:scale(.8);}50%{opacity:1;transform:scale(1.5);}}
+
+.aurora{position:fixed;inset:0;z-index:0;
+  background:radial-gradient(ellipse 80% 60% at 15% 50%,rgba(183,110,121,.2) 0,transparent 70%),
+             radial-gradient(ellipse 60% 80% at 85% 20%,rgba(74,47,110,.4) 0,transparent 70%),
+             radial-gradient(ellipse 70% 50% at 50% 90%,rgba(212,175,55,.1) 0,transparent 70%);
+  animation:aur 10s ease-in-out infinite alternate;}
+@keyframes aur{0%{opacity:.5;}100%{opacity:1;}}
+
+.petal{position:fixed;z-index:1;border-radius:50% 0 50% 0;animation:fall linear infinite;pointer-events:none;}
+@keyframes fall{0%{transform:translateY(-30px) rotate(0deg);opacity:.9;}
+  50%{transform:translateY(50vh) rotate(360deg) translateX(25px);}
+  100%{transform:translateY(110vh) rotate(720deg) translateX(-15px);opacity:0;}}
+
+/* INTRO */
+#intro{position:fixed;inset:0;z-index:100;background:linear-gradient(135deg,#000 0%,#1a0a2e 100%);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;
+  animation:introOut .8s 4.8s forwards;}
+@keyframes introOut{to{opacity:0;pointer-events:none;}}
+.intro-txt{color:var(--gold);font-family:'Dancing Script',cursive;font-size:clamp(1.6rem,5vw,3rem);
+  opacity:0;text-align:center;padding:0 20px;animation:showT 1.2s .5s forwards;}
+.intro-sub{color:var(--rose-light);font-size:clamp(.9rem,2.5vw,1.2rem);letter-spacing:4px;
+  opacity:0;animation:showT 1.2s 1.5s forwards;}
+@keyframes showT{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* MAIN SCENE */
+#scene{position:relative;z-index:10;height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:20px;gap:12px;}
+
+/* GF PHOTO CIRCLE */
+.gf-photo-wrap{position:relative;margin-bottom:8px;opacity:0;animation:photoIn 1.5s 5.3s both;}
+@keyframes photoIn{from{opacity:0;transform:scale(0) rotate(-30deg);}
+  70%{transform:scale(1.1) rotate(3deg);}to{opacity:1;transform:scale(1) rotate(0);}}
+.gf-photo{width:130px;height:130px;border-radius:50%;overflow:hidden;
+  border:3px solid var(--gold);box-shadow:0 0 40px rgba(183,110,121,.8),0 0 80px rgba(212,175,55,.4);
+  position:relative;z-index:1;}
+.gf-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;}
+.gf-ring{position:absolute;inset:-6px;border-radius:50%;
+  background:conic-gradient(var(--gold),var(--rose),var(--gold-l),var(--rose),var(--gold));
+  z-index:0;animation:spin 6s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+.candles{display:flex;gap:12px;margin-bottom:6px;opacity:0;animation:up 1s 6s both;}
+.candle{display:flex;flex-direction:column;align-items:center;gap:2px;}
+.flame{width:9px;height:16px;background:linear-gradient(to top,#ffe066,#ff9900,#ff4400);
+  border-radius:50% 50% 30% 30%;animation:flicker .25s infinite alternate;
+  box-shadow:0 0 10px 4px rgba(255,150,0,.5);}
+@keyframes flicker{0%{transform:scaleX(1) rotate(-3deg);}100%{transform:scaleX(.75) scaleY(1.15) rotate(3deg);}}
+.cwax{width:8px;height:28px;background:linear-gradient(var(--rose-light),var(--rose));border-radius:2px;}
+
+.name3d{font-family:'Playfair Display',serif;font-size:clamp(3rem,12vw,8rem);font-weight:700;
+  background:linear-gradient(135deg,var(--gold-l) 0%,var(--rose-light) 40%,var(--gold) 70%,var(--rose) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 40px rgba(212,175,55,.6));letter-spacing:6px;opacity:0;
+  animation:n3d 2.5s 5.5s both,floatN 5s ease-in-out 8.5s infinite;}
+@keyframes n3d{0%{opacity:0;transform:perspective(800px) rotateX(90deg) translateY(80px) scale(.8);}
+  60%{opacity:1;transform:perspective(800px) rotateX(-10deg) scale(1.05);}
+  80%{transform:perspective(800px) rotateX(5deg);}
+  100%{opacity:1;transform:perspective(800px) rotateX(0) scale(1);}}
+@keyframes floatN{0%,100%{transform:perspective(800px) translateY(0) rotateY(-2deg);}
+  50%{transform:perspective(800px) translateY(-14px) rotateY(2deg);}}
+
+.hb{font-family:'Dancing Script',cursive;font-size:clamp(1.3rem,4vw,2.2rem);
+  color:var(--rose-light);letter-spacing:2px;opacity:0;animation:up 1s 7.5s both;}
+.datebadge{padding:7px 26px;border:1px solid rgba(212,175,55,.5);border-radius:50px;
+  font-size:.9rem;color:var(--gold-l);letter-spacing:5px;
+  opacity:0;animation:up 1s 8s both;background:rgba(212,175,55,.06);backdrop-filter:blur(4px);}
+.btn{margin-top:4px;padding:14px 44px;background:linear-gradient(135deg,rgba(183,110,121,.3),rgba(45,27,78,.6));
+  border:1px solid var(--rose-light);border-radius:50px;color:#fff;
+  font-family:'Cormorant Garamond',serif;font-size:1.1rem;letter-spacing:3px;
+  cursor:pointer;opacity:0;animation:up 1s 8.8s both;transition:all .4s;text-decoration:none;
+  display:inline-block;backdrop-filter:blur(8px);position:relative;overflow:hidden;}
+.btn::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--rose),var(--pmid));opacity:0;transition:.4s;}
+.btn span{position:relative;z-index:1;}
+.btn:hover::after{opacity:1;}
+.btn:hover{transform:scale(1.06);box-shadow:0 0 50px rgba(183,110,121,.7);}
+
+.heart-float{position:fixed;z-index:2;animation:hf linear infinite;opacity:0;pointer-events:none;}
+@keyframes hf{0%{transform:translateY(105vh) scale(0) rotate(0deg);opacity:0;}
+  8%{opacity:.9;}85%{opacity:.5;}100%{transform:translateY(-10vh) scale(1.3) rotate(15deg);opacity:0;}}
+
+.music-btn{position:fixed;bottom:20px;right:20px;z-index:50;width:46px;height:46px;
+  border-radius:50%;background:rgba(183,110,121,.2);border:1px solid var(--rose);
+  color:var(--rose-light);font-size:1.3rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px);transition:.3s;outline:none;}
+.music-btn:hover{background:rgba(183,110,121,.5);transform:scale(1.1);}
+@keyframes up{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <div class="intro-txt">✨ Ek Bahut Khaas Surprise Hai Tumhare Liye... ✨</div>
+  <div class="intro-sub">— Omkar ki taraf se with love 🌹 —</div>
+</div>
+
+<div class="aurora"></div>
+<div id="stars"></div>
+
+<div id="scene">
+  <!-- GF PHOTO -->
+  <div class="gf-photo-wrap">
+    <div class="gf-ring"></div>
+    <div class="gf-photo">
+      <img src="photos/p10.jpg" alt="Bhumika">
+    </div>
+  </div>
+
+  <div class="candles" id="candles"></div>
+  <div class="name3d" id="nameEl">Bhumika</div>
+  <div class="hb">🌹 Happy Birthday 🌹</div>
+  <div class="datebadge">28 APRIL ✦ 2026</div>
+  <a href="story.html" class="btn"><span>✨ Apni Kahani Dekho ✨</span></a>
+</div>
+
+<button class="music-btn" id="mBtn" onclick="toggleMusic()">🎵</button>
+
+<script>
+const sf=document.getElementById('stars');
+for(let i=0;i<220;i++){
+  const s=document.createElement('div');s.className='s';
+  const sz=Math.random()*2.5+.5;
+  s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${(Math.random()*4+1.5).toFixed(1)}s;--del:-${(Math.random()*5).toFixed(1)}s;`;
+  sf.appendChild(s);
+}
+for(let i=0;i<25;i++){
+  const p=document.createElement('div');p.className='petal';
+  const sz=Math.random()*10+6;
+  p.style.cssText=`width:${sz}px;height:${sz*1.5}px;left:${Math.random()*100}%;top:-20px;
+    background:radial-gradient(ellipse,rgba(232,160,170,.75),rgba(183,110,121,.4));
+    animation-duration:${(Math.random()*8+7).toFixed(1)}s;animation-delay:-${(Math.random()*12).toFixed(1)}s;`;
+  document.body.appendChild(p);
+}
+const cc=document.getElementById('candles');
+for(let i=0;i<8;i++) cc.innerHTML+=`<div class="candle"><div class="flame"></div><div class="cwax"></div></div>`;
+
+const emojis=['💕','🌹','✨','💫','🌸','❤️','🥀'];
+setInterval(()=>{
+  const h=document.createElement('div');h.className='heart-float';
+  h.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  h.style.cssText=`left:${Math.random()*100}%;font-size:${(Math.random()*1.4+.8).toFixed(1)}rem;animation-duration:${(Math.random()*6+6).toFixed(1)}s;`;
+  document.body.appendChild(h);setTimeout(()=>h.remove(),14000);
+},1500);
+
+let on=false;
+const aud=new Audio('https://assets.mixkit.co/music/preview/mixkit-dreamy-love-song-2855.mp3');
+aud.loop=true;
+function toggleMusic(){
+  const b=document.getElementById('mBtn');
+  if(on){aud.pause();b.textContent='🎵';on=false;}
+  else{aud.play().catch(()=>{});b.textContent='🔊';on=true;}
+}
+try{const t=JSON.parse(localStorage.getItem('bday_theme')||'{}');const r=document.documentElement.style;
+  if(t.rose)r.setProperty('--rose',t.rose);if(t.gold)r.setProperty('--gold',t.gold);if(t.bg)r.setProperty('--pdark',t.bg);
+  if(t.nameText)document.getElementById('nameEl').textContent=t.nameText||'Bhumika';}catch(e){}
+</script>
+</body>
+</html>

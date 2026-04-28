@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhumika Ki Gallery 📸</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#b76e79;--rose-light:#e8a0aa;--pdark:#0d0618;--pmid:#1e0a38;--gold:#d4af37;--gold-l:#f0d878;--txt:#f5dde5;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--pdark);color:var(--txt);font-family:'Cormorant Garamond',serif;overflow-x:hidden;animation:pageIn .8s ease-out;}
+@keyframes pageIn{from{opacity:0;transform:rotateY(8deg) scale(.96);}to{opacity:1;transform:rotateY(0) scale(1);}}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.s{position:absolute;background:#fff;border-radius:50%;animation:tw var(--d) var(--del) infinite ease-in-out;}
+@keyframes tw{0%,100%{opacity:.08;}50%{opacity:.9;}}
+
+.hero{position:relative;z-index:10;padding:80px 24px 40px;text-align:center;}
+.hero-title{font-family:'Dancing Script',cursive;font-size:clamp(2rem,8vw,5rem);
+  background:linear-gradient(135deg,var(--gold-l),var(--rose-light),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{margin-top:10px;font-size:1.05rem;color:var(--rose-light);font-style:italic;letter-spacing:2px;}
+
+/* MASONRY */
+.gallery{position:relative;z-index:10;columns:3;column-gap:12px;padding:30px 16px;max-width:1100px;margin:0 auto;}
+@media(max-width:700px){.gallery{columns:2;}}
+@media(max-width:400px){.gallery{columns:1;}}
+
+.gitem{break-inside:avoid;margin-bottom:12px;border-radius:14px;overflow:hidden;
+  cursor:pointer;opacity:0;transform:translateY(30px);transition:all .6s;
+  position:relative;background:#000;}
+.gitem.visible{opacity:1;transform:translateY(0);}
+.gitem:hover{transform:scale(1.03) translateY(-4px)!important;z-index:5;box-shadow:0 20px 60px rgba(183,110,121,.5);}
+.gitem img{width:100%;height:auto;display:block;transition:.4s;border-radius:14px;}
+.gitem:hover img{filter:brightness(.75);}
+.goverlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,6,24,.95) 0%,transparent 50%);
+  display:flex;align-items:flex-end;padding:14px;opacity:0;transition:.4s;border-radius:14px;}
+.gitem:hover .goverlay{opacity:1;}
+.gtag{font-size:.7rem;color:var(--gold-l);letter-spacing:3px;text-transform:uppercase;}
+.gcap{font-size:.95rem;color:var(--txt);margin-top:2px;}
+
+/* VIDEO SECTION */
+.video-section{position:relative;z-index:10;padding:20px 16px 40px;max-width:1100px;margin:0 auto;}
+.vsec-title{font-family:'Dancing Script',cursive;font-size:2rem;color:var(--rose-light);
+  text-align:center;margin-bottom:20px;}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;}
+.vcard{border-radius:16px;overflow:hidden;background:rgba(30,10,56,.8);
+  border:1px solid rgba(183,110,121,.3);opacity:0;transform:translateY(20px);transition:.6s;}
+.vcard.visible{opacity:1;transform:translateY(0);}
+.vcard video{width:100%;height:220px;object-fit:cover;display:block;}
+.vcard-label{padding:12px;text-align:center;font-size:.85rem;color:var(--rose-light);letter-spacing:2px;}
+
+/* QUOTE */
+.quote-banner{position:relative;z-index:10;text-align:center;padding:30px 24px;
+  border-top:1px solid rgba(183,110,121,.15);border-bottom:1px solid rgba(183,110,121,.15);margin:10px 0;}
+.quote-banner blockquote{font-family:'Dancing Script',cursive;font-size:clamp(1.2rem,4vw,2rem);
+  color:var(--rose-light);max-width:700px;margin:0 auto;line-height:1.6;}
+.quote-banner cite{display:block;margin-top:10px;font-size:.85rem;color:var(--gold-l);letter-spacing:4px;font-style:normal;}
+
+.next-section{position:relative;z-index:10;text-align:center;padding:40px 24px 80px;}
+.next-btn{display:inline-block;padding:16px 50px;
+  background:linear-gradient(135deg,rgba(183,110,121,.3),rgba(45,27,78,.6));
+  border:1px solid var(--rose-light);border-radius:50px;color:#fff;
+  font-family:'Cormorant Garamond',serif;font-size:1.15rem;letter-spacing:3px;
+  text-decoration:none;transition:all .4s;backdrop-filter:blur(8px);}
+.next-btn:hover{transform:scale(1.06);box-shadow:0 0 50px rgba(183,110,121,.7);}
+
+/* LIGHTBOX */
+#lightbox{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.96);
+  display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;}
+#lightbox.open{display:flex;}
+#lbImg{max-width:92vw;max-height:82vh;border-radius:12px;border:1px solid rgba(183,110,121,.4);object-fit:contain;}
+#lbCaption{color:var(--rose-light);font-size:1rem;font-style:italic;letter-spacing:2px;}
+#lbClose{position:absolute;top:18px;right:22px;font-size:2rem;color:#fff;cursor:pointer;background:none;border:none;line-height:1;opacity:.7;}
+#lbClose:hover{opacity:1;}
+#lbPrev,#lbNext{position:absolute;top:50%;transform:translateY(-50%);
+  font-size:2rem;color:#fff;cursor:pointer;background:rgba(183,110,121,.2);
+  border:none;padding:10px 16px;border-radius:8px;opacity:.7;transition:.3s;}
+#lbPrev{left:12px;}#lbNext{right:12px;}
+#lbPrev:hover,#lbNext:hover{opacity:1;background:rgba(183,110,121,.5);}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+
+<div class="hero">
+  <div class="hero-title">📸 Bhumika Ki Gallery</div>
+  <div class="hero-sub">"Har pal jo hamne saath jeya, woh yahan hamesha rahega..."</div>
+</div>
+
+<div class="gallery" id="gallery">
+
+  <div class="gitem" data-idx="0" onclick="openLB(0)">
+    <img src="photos/p10.jpg" alt="Bhumika">
+    <div class="goverlay"><div><div class="gtag">Meri Jaan</div><div class="gcap">Bhumika ✨</div></div></div>
+  </div>
+
+  <div class="gitem" data-idx="1" onclick="openLB(1)">
+    <img src="photos/p2.jpg" alt="Bhumika">
+    <div class="goverlay"><div><div class="gtag">Khubsoorat</div><div class="gcap">Pink Mein Pari 🌸</div></div></div>
+  </div>
+
+  <div class="gitem" data-idx="2" onclick="openLB(2)">
+    <img src="photos/p3.jpg" alt="Bhumika">
+    <div class="goverlay"><div><div class="gtag">Baaghi Si</div><div class="gcap">Garden Mein 🌺</div></div></div>
+  </div>
+
+  <div class="gitem" data-idx="3" onclick="openLB(3)">
+    <img src="photos/p12.jpg" alt="Bhumika">
+    <div class="goverlay"><div><div class="gtag">Shehzadi</div><div class="gcap">Red Mein Dazzling 🔴</div></div></div>
+  </div>
+
+  <div class="gitem" data-idx="4" onclick="openLB(4)">
+    <img src="photos/p13.jpg" alt="Bhumika">
+    <div class="goverlay"><div><div class="gtag">Traditional</div><div class="gcap">Blue Saree 💙</div></div></div>
+  </div>
+
+  <div class="gitem" data-idx="5" onclick="openLB(5)">
+    <img src="photos/p15.jpg" alt="Bhumika">
+    <div class="goverlay"><div><div class="gtag">Elegant</div><div class="gcap">Navy Blue ✨</div></div></div>
+  </div>
+
+  <div class="gitem" data-idx="6" onclick="openLB(6)">
+    <img src="photos/p8.jpg" alt="Bhumika">
+    <div class="goverlay"><div><div class="gtag">Classic</div><div class="gcap">B&W Mein Sundari 🖤</div></div></div>
+  </div>
+
+  <div class="gitem" data-idx="7" onclick="openLB(7)">
+    <img src="photos/p14.jpg" alt="Bhumika">
+    <div class="goverlay"><div><div class="gtag">Cute Smile</div><div class="gcap">Yellow Mein Sunshine ☀️</div></div></div>
+  </div>
+
+  <div class="gitem" data-idx="8" onclick="openLB(8)">
+    <img src="photos/p6.jpg" alt="Bhumika">
+    <div class="goverlay"><div><div class="gtag">School Days</div><div class="gcap">Intelligent Bhumika 📚</div></div></div>
+  </div>
+
+  <div class="gitem" data-idx="9" onclick="openLB(9)">
+    <img src="photos/p7.jpg" alt="Bhumika">
+    <div class="goverlay"><div><div class="gtag">Happy</div><div class="gcap">Woh Pyaari Muskaan 💕</div></div></div>
+  </div>
+
+  <!-- Mummy wali photo -->
+  <div class="gitem" data-idx="10" onclick="openLB(10)">
+    <img src="photos/p9.jpg" alt="Bhumika with Mummy">
+    <div class="goverlay"><div><div class="gtag">Mummy Ka Pyaar</div><div class="gcap">Laxmi Ji ke Saath 💕</div></div></div>
+  </div>
+
+  <!-- Sister collage -->
+  <div class="gitem" data-idx="11" onclick="openLB(11)">
+    <img src="photos/p11.jpg" alt="Sisters">
+    <div class="goverlay"><div><div class="gtag">Sisters Forever</div><div class="gcap">Sandhya Didi ke Saath 👭</div></div></div>
+  </div>
+
+  <div class="gitem" data-idx="12" onclick="openLB(12)">
+    <img src="photos/p4.jpg" alt="Bhumika">
+    <div class="goverlay"><div><div class="gtag">Noor</div><div class="gcap">Roshan Chehra 🌟</div></div></div>
+  </div>
+
+  <div class="gitem" data-idx="13" onclick="openLB(13)">
+    <img src="photos/p5.jpg" alt="Bhumika">
+    <div class="goverlay"><div><div class="gtag">B&W Vibes</div><div class="gcap">Alag Andaaz 🖤</div></div></div>
+  </div>
+
+  <div class="gitem" data-idx="14" onclick="openLB(14)">
+    <img src="photos/p1.jpg" alt="Bhumika">
+    <div class="goverlay"><div><div class="gtag">Aesthetic</div><div class="gcap">Saree Mein Pari 🌹</div></div></div>
+  </div>
+
+</div>
+
+<!-- VIDEOS -->
+<div class="video-section">
+  <div class="vsec-title">🎬 Special Moments</div>
+  <div class="video-grid">
+    <div class="vcard">
+      <video controls playsinline preload="metadata">
+        <source src="videos/v1.mp4" type="video/mp4">
+      </video>
+      <div class="vcard-label">✨ Special Memory 1</div>
+    </div>
+    <div class="vcard">
+      <video controls playsinline preload="metadata">
+        <source src="videos/v2.mp4" type="video/mp4">
+      </video>
+      <div class="vcard-label">💕 Special Memory 2</div>
+    </div>
+    <div class="vcard">
+      <video controls playsinline preload="metadata">
+        <source src="videos/v3.mp4" type="video/mp4">
+      </video>
+      <div class="vcard-label">🌹 Special Memory 3</div>
+    </div>
+    <div class="vcard">
+      <video controls playsinline preload="metadata">
+        <source src="videos/v4.mp4" type="video/mp4">
+      </video>
+      <div class="vcard-label">🎂 Special Memory 4</div>
+    </div>
+  </div>
+</div>
+
+<div class="quote-banner">
+  <blockquote>"Teri aankhon mein woh sitare hain, jo meri raat ko roshni dete hain..."</blockquote>
+  <cite>— Omkar, Tumhara Hamesha 🌹</cite>
+</div>
+
+<div class="next-section">
+  <a href="game.html" class="next-btn">🎮 Birthday Game Khelo →</a>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <button id="lbClose" onclick="closeLB()">✕</button>
+  <button id="lbPrev" onclick="changeLB(-1)">‹</button>
+  <img id="lbImg" src="" alt="">
+  <button id="lbNext" onclick="changeLB(1)">›</button>
+  <div id="lbCaption"></div>
+</div>
+
+<script>
+const sf=document.getElementById('stars');
+for(let i=0;i<180;i++){
+  const s=document.createElement('div');s.className='s';
+  const sz=Math.random()*2+.5;
+  s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${(Math.random()*4+2).toFixed(1)}s;--del:-${(Math.random()*5).toFixed(1)}s;`;
+  sf.appendChild(s);
+}
+
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*80);}});
+},{threshold:.1});
+document.querySelectorAll('.gitem,.vcard').forEach(el=>obs.observe(el));
+
+const imgs=document.querySelectorAll('.gitem img');
+const captions=['Bhumika ✨','Pink Mein Pari 🌸','Garden Mein 🌺','Red Mein Dazzling 🔴','Blue Saree 💙','Navy Blue ✨','B&W Mein Sundari 🖤','Yellow Mein Sunshine ☀️','Intelligent Bhumika 📚','Woh Pyaari Muskaan 💕','Laxmi Ji ke Saath 💕','Sandhya Didi ke Saath 👭','Roshan Chehra 🌟','Alag Andaaz 🖤','Saree Mein Pari 🌹'];
+let curIdx=0;
+
+function openLB(idx){
+  curIdx=idx;
+  const lb=document.getElementById('lightbox');
+  document.getElementById('lbImg').src=imgs[idx].src;
+  document.getElementById('lbCaption').textContent=captions[idx]||'';
+  lb.classList.add('open');
+}
+function closeLB(){document.getElementById('lightbox').classList.remove('open');}
+function changeLB(dir){
+  curIdx=(curIdx+dir+imgs.length)%imgs.length;
+  document.getElementById('lbImg').src=imgs[curIdx].src;
+  document.getElementById('lbCaption').textContent=captions[curIdx]||'';
+}
+document.getElementById('lightbox').addEventListener('click',e=>{if(e.target.id==='lightbox')closeLB();});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')closeLB();
+  if(e.key==='ArrowLeft')changeLB(-1);
+  if(e.key==='ArrowRight')changeLB(1);
+});
+
+try{const t=JSON.parse(localStorage.getItem('bday_theme')||'{}');const r=document.documentElement.style;
+  if(t.rose)r.setProperty('--rose',t.rose);if(t.gold)r.setProperty('--gold',t.gold);if(t.bg)r.setProperty('--pdark',t.bg);}catch(e){}
+</script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Game 🎮</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#b76e79;--rose-light:#e8a0aa;--pdark:#0d0618;--pmid:#1e0a38;--gold:#d4af37;--gold-l:#f0d878;--txt:#f5dde5;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--pdark);color:var(--txt);font-family:'Cormorant Garamond',serif;overflow-x:hidden;min-height:100vh;animation:pageIn .8s ease-out;}
+@keyframes pageIn{from{opacity:0;transform:translateX(60px);}to{opacity:1;transform:translateX(0);}}
+
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.s{position:absolute;background:#fff;border-radius:50%;animation:tw var(--d) var(--del) infinite ease-in-out;}
+@keyframes tw{0%,100%{opacity:.08;}50%{opacity:.9;}}
+
+/* GAME CONTAINER */
+.game-wrap{position:relative;z-index:10;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;}
+
+/* INTRO CARD */
+.intro-card{text-align:center;max-width:600px;animation:up .8s .3s both;}
+.intro-emoji{font-size:4rem;margin-bottom:16px;animation:bounce 2s infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+.intro-title{font-family:'Dancing Script',cursive;font-size:clamp(2rem,7vw,4rem);
+  background:linear-gradient(135deg,var(--gold-l),var(--rose-light));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.intro-sub{margin:12px 0 28px;font-size:1.05rem;color:var(--rose-light);line-height:1.7;}
+.start-btn{padding:16px 48px;background:linear-gradient(135deg,var(--rose),rgba(45,27,78,.9));
+  border:none;border-radius:50px;color:#fff;font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem;letter-spacing:3px;cursor:pointer;transition:all .4s;}
+.start-btn:hover{transform:scale(1.06);box-shadow:0 0 50px rgba(183,110,121,.7);}
+
+/* QUIZ CARD */
+.quiz-card{display:none;max-width:650px;width:100%;
+  background:linear-gradient(135deg,rgba(30,10,56,.95),rgba(45,27,78,.6));
+  border:1px solid rgba(183,110,121,.3);border-radius:24px;padding:36px;
+  backdrop-filter:blur(12px);animation:cardIn .5s ease-out;}
+@keyframes cardIn{from{opacity:0;transform:scale(.9) translateY(20px);}to{opacity:1;transform:scale(1) translateY(0);}}
+
+.progress-bar{width:100%;height:4px;background:rgba(255,255,255,.1);border-radius:4px;margin-bottom:24px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--rose),var(--gold));border-radius:4px;transition:width .5s ease;}
+.q-num{font-size:.8rem;letter-spacing:5px;color:var(--gold-l);text-transform:uppercase;margin-bottom:12px;}
+.q-text{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--txt);line-height:1.6;margin-bottom:24px;}
+
+.options{display:flex;flex-direction:column;gap:12px;}
+.opt-btn{padding:14px 20px;background:rgba(45,27,78,.5);border:1px solid rgba(183,110,121,.25);
+  border-radius:12px;color:var(--txt);font-family:'Cormorant Garamond',serif;font-size:1rem;
+  cursor:pointer;text-align:left;transition:all .3s;letter-spacing:.5px;}
+.opt-btn:hover:not(:disabled){background:rgba(183,110,121,.2);border-color:var(--rose);transform:translateX(6px);}
+.opt-btn.correct{background:rgba(100,200,100,.2);border-color:#6dc96d;color:#9ef09e;}
+.opt-btn.wrong{background:rgba(200,80,80,.2);border-color:#c96d6d;color:#f09e9e;}
+.opt-btn:disabled{cursor:default;}
+
+.feedback{margin-top:16px;padding:14px 18px;border-radius:12px;font-style:italic;
+  font-size:1rem;line-height:1.6;opacity:0;transition:.4s;background:rgba(45,27,78,.5);}
+.feedback.show{opacity:1;}
+
+.next-q-btn{margin-top:20px;padding:12px 36px;background:linear-gradient(135deg,var(--rose),rgba(45,27,78,.9));
+  border:none;border-radius:50px;color:#fff;font-family:'Cormorant Garamond',serif;
+  font-size:1rem;letter-spacing:2px;cursor:pointer;display:none;transition:all .3s;}
+.next-q-btn.show{display:inline-block;}
+.next-q-btn:hover{transform:scale(1.05);box-shadow:0 0 30px rgba(183,110,121,.5);}
+
+/* RESULT */
+.result-card{display:none;max-width:600px;width:100%;text-align:center;
+  background:linear-gradient(135deg,rgba(30,10,56,.95),rgba(45,27,78,.6));
+  border:1px solid rgba(212,175,55,.4);border-radius:24px;padding:48px 36px;
+  backdrop-filter:blur(12px);animation:cardIn .5s ease-out;}
+.result-emoji{font-size:5rem;margin-bottom:16px;animation:bounce 2s infinite;}
+.result-title{font-family:'Dancing Script',cursive;font-size:2.5rem;color:var(--gold-l);margin-bottom:12px;}
+.result-score{font-size:3.5rem;font-weight:700;color:var(--rose-light);margin:12px 0;}
+.result-msg{font-size:1.1rem;color:var(--txt);line-height:1.7;margin:12px 0 28px;}
+.confetti-burst{position:fixed;inset:0;pointer-events:none;z-index:100;}
+.conf{position:absolute;width:8px;height:8px;border-radius:50%;animation:confFall linear forwards;}
+@keyframes confFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(110vh) rotate(720deg);opacity:0;}}
+
+.next-page-btn{display:inline-block;padding:16px 50px;
+  background:linear-gradient(135deg,rgba(183,110,121,.4),rgba(45,27,78,.8));
+  border:1px solid var(--rose-light);border-radius:50px;color:#fff;
+  font-family:'Cormorant Garamond',serif;font-size:1.15rem;letter-spacing:3px;
+  text-decoration:none;transition:all .4s;}
+.next-page-btn:hover{transform:scale(1.06);box-shadow:0 0 50px rgba(183,110,121,.7);}
+
+@keyframes up{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+
+<div class="game-wrap">
+
+  <!-- INTRO -->
+  <div class="intro-card" id="introCard">
+    <div class="intro-emoji">🎮</div>
+    <div class="intro-title">Birthday Love Quiz!</div>
+    <div class="intro-sub">Bhumika, kya tum jaanti ho Omkar tumse kitna pyaar karta hai?<br>Yeh quiz khelo aur pta karo! 💕<br><br><small style="opacity:.6">5 questions • Dil se jawab do!</small></div>
+    <button class="start-btn" onclick="startGame()">✨ Game Shuru Karo ✨</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="quiz-card" id="quizCard">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    <div class="q-num" id="qNum">Question 1 / 5</div>
+    <div class="q-text" id="qText"></div>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback"></div>
+    <button class="next-q-btn" id="nextBtn" onclick="nextQuestion()">Agle Sawaal Pe Jao →</button>
+  </div>
+
+  <!-- RESULT -->
+  <div class="result-card" id="resultCard">
+    <div class="result-emoji" id="resultEmoji">🌹</div>
+    <div class="result-title" id="resultTitle">Bhumika, Tum Amazing Ho!</div>
+    <div class="result-score" id="resultScore">5/5 💕</div>
+    <div class="result-msg" id="resultMsg"></div>
+    <a href="letter.html" class="next-page-btn">💌 Omkar Ka Khat Padho →</a>
+  </div>
+
+</div>
+
+<div class="confetti-burst" id="confetti"></div>
+
+<script>
+// STARS
+const sf=document.getElementById('stars');
+for(let i=0;i<180;i++){
+  const s=document.createElement('div');s.className='s';
+  const sz=Math.random()*2+.5;
+  s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${(Math.random()*4+2).toFixed(1)}s;--del:-${(Math.random()*5).toFixed(1)}s;`;
+  sf.appendChild(s);
+}
+
+const questions=[
+  {
+    q:"Omkar aur Bhumika ka relationship kab se shuru hua?",
+    opts:["14 February 2024","18 September 2024","25 December 2024","1 January 2025"],
+    ans:1,
+    fb:"Bilkul sahi! 18 September 2024 — woh din jab do dil ek hue 💕"
+  },
+  {
+    q:"Bhumika ka birthday kab hai?",
+    opts:["25 December","14 February","28 April","15 August"],
+    ans:2,
+    fb:"Haan! 28 April — ek bahut khaas din jo Omkar kabhi nahi bhoolega! 🎂"
+  },
+  {
+    q:"Omkar tumse kitna pyaar karta hai?",
+    opts:["Thoda sa","Bahut zyada","Andaaz nahi","Itna jitna shabd bayan nahi kar sakte"],
+    ans:3,
+    fb:"Bilkul sahi! Koi shabd nahi hai jo bata sake — bas dil jaanta hai 🌹"
+  },
+  {
+    q:"Bhumika ke Papa ka naam kya hai?",
+    opts:["Rajesh","Santosh Dhainje","Mahesh","Suresh"],
+    ans:1,
+    fb:"Haan! Santosh ji — jinki shehzadi tum ho! 👨‍👧"
+  },
+  {
+    q:"Omkar ke liye Bhumika kya hai?",
+    opts:["Ek dost","Duniya ki sabse khaas insaan","Padosi","Class ki friend"],
+    ans:1,
+    fb:"Bilkul! Tum Omkar ki duniya ho, Bhumika! Kuch bhi tumse zyada khaas nahi ✨"
+  }
+];
+
+let cur=0,score=0;
+
+function startGame(){
+  document.getElementById('introCard').style.display='none';
+  document.getElementById('quizCard').style.display='block';
+  showQuestion();
+}
+
+function showQuestion(){
+  const q=questions[cur];
+  document.getElementById('qNum').textContent=`Question ${cur+1} / ${questions.length}`;
+  document.getElementById('qText').textContent=q.q;
+  document.getElementById('progressFill').style.width=`${(cur/questions.length)*100}%`;
+  document.getElementById('feedback').className='feedback';
+  document.getElementById('feedback').textContent='';
+  document.getElementById('nextBtn').className='next-q-btn';
+
+  const opts=document.getElementById('options');
+  opts.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const btn=document.createElement('button');
+    btn.className='opt-btn';btn.textContent=o;
+    btn.onclick=()=>answer(i);
+    opts.appendChild(btn);
+  });
+}
+
+function answer(idx){
+  const q=questions[cur];
+  const btns=document.querySelectorAll('.opt-btn');
+  btns.forEach(b=>b.disabled=true);
+  btns[idx].classList.add(idx===q.ans?'correct':'wrong');
+  if(idx===q.ans){score++;btns[q.ans].classList.add('correct');}
+  else btns[q.ans].classList.add('correct');
+  const fb=document.getElementById('feedback');
+  fb.textContent=q.fb;fb.classList.add('show');
+  document.getElementById('nextBtn').classList.add('show');
+}
+
+function nextQuestion(){
+  cur++;
+  if(cur<questions.length){showQuestion();}
+  else{showResult();}
+}
+
+function showResult(){
+  document.getElementById('quizCard').style.display='none';
+  const rc=document.getElementById('resultCard');
+  rc.style.display='block';
+  document.getElementById('resultScore').textContent=`${score}/${questions.length} 💕`;
+
+  let emoji,title,msg;
+  if(score>=4){
+    emoji='🌹';title='Waah Bhumika! Perfect Ho Tum!';
+    msg=`${score}/${questions.length} — Tumne sab sahi kiya! Omkar ka pyaar aur tumhari yaaddasht dono kamaal hai. Tum hamesha hamesha khaas rahogi meri zindagi mein. Happy Birthday meri jaan! 🌹`;
+    launchConfetti();
+  } else if(score>=2){
+    emoji='💕';title='Accha Kiya Bhumika!';
+    msg=`${score}/${questions.length} — Bahut accha! Kuch sawaal mushkil the, magar tumhara pyaar toh poora hai! Happy Birthday meri pari! 🎂`;
+  } else {
+    emoji='🥰';title='Koi Baat Nahi Bhumika!';
+    msg=`${score}/${questions.length} — Score se fark nahi padta, pyaar se padta hai! Aur pyaar toh poora hai! Happy Birthday! 💕`;
+  }
+  document.getElementById('resultEmoji').textContent=emoji;
+  document.getElementById('resultTitle').textContent=title;
+  document.getElementById('resultMsg').textContent=msg;
+}
+
+function launchConfetti(){
+  const colors=['#b76e79','#d4af37','#e8a0aa','#f0d878','#fff'];
+  const cont=document.getElementById('confetti');
+  for(let i=0;i<80;i++){
+    const c=document.createElement('div');c.className='conf';
+    c.style.cssText=`left:${Math.random()*100}%;top:-10px;background:${colors[Math.floor(Math.random()*colors.length)]};
+      width:${Math.random()*10+4}px;height:${Math.random()*10+4}px;
+      border-radius:${Math.random()>.5?'50%':'2px'};
+      animation-duration:${(Math.random()*3+2).toFixed(1)}s;
+      animation-delay:${(Math.random()*.5).toFixed(2)}s;`;
+    cont.appendChild(c);setTimeout(()=>c.remove(),5000);
+  }
+}
+
+try{const t=JSON.parse(localStorage.getItem('bday_theme')||'{}');const r=document.documentElement.style;
+  if(t.rose)r.setProperty('--rose',t.rose);if(t.gold)r.setProperty('--gold',t.gold);if(t.bg)r.setProperty('--pdark',t.bg);}catch(e){}
+</script>
+</body>
+</html>
